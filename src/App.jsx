@@ -1139,6 +1139,7 @@ function GetInvolved() {
 
 
 // PAGE ROUTES — MUST STAY OUTSIDE GetInvolved()
+// PAGE ROUTES — MUST STAY OUTSIDE GetInvolved()
 function AnimatedRoutes() {
   const location = useLocation();
 
@@ -1164,55 +1165,3 @@ function AnimatedRoutes() {
     </AnimatePresence>
   );
 }
-
-<section className="transparency-section section-pad">
-  <div className="transparency-inner">
-    <span className="eyebrow">OUR PROMISE</span>
-
-    <h2>
-      Your Contribution.
-      <br />
-      <span>Their Future.</span>
-    </h2>
-
-    <p className="transparency-intro">
-      At SAGOH, we believe generosity should reach
-      the people it is meant to help.
-    </p>
-
-    <div className="transparency-message">
-      <h3>100% Transparency. Every Contribution Matters.</h3>
-      <p>
-        We do not take a personal share, commission,
-        or profit from contributions. Where direct
-        transfers are facilitated, support goes from
-        the sender to the intended receiver.
-      </p>
-      <p>
-        Our purpose is simple: connect people who want
-        to help with people who need support, with
-        honesty, dignity and transparency.
-      </p>
-    </div>
-
-    <div className="transparency-steps">
-      <article>
-        <span>01</span>
-        <h3>You Choose to Help</h3>
-        <p>Choose a person or cause you wish to support.</p>
-      </article>
-
-      <article>
-        <span>02</span>
-        <h3>Direct Contribution</h3>
-        <p>Your contribution is sent directly to the intended receiver.</p>
-      </article>
-
-      <article>
-        <span>03</span>
-        <h3>Real Impact</h3>
-        <p>Your kindness helps create meaningful change.</p>
-      </article>
-    </div>
-  </div>
-</section>

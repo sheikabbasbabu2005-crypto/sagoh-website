@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef, useState } from "react";
 import { useLocation, Link, NavLink, Routes, Route } from "react-router-dom";
 
@@ -23,7 +22,9 @@ import {
   Instagram,
   Linkedin,
   Youtube,
-  Globe2
+  Globe2,
+  ChevronDown,
+ShieldCheck
 } from "lucide-react";
 
 // APP
@@ -603,6 +604,57 @@ function About() {
             create meaningful social impact together.
           </h2>
         </article>
+
+<section className="about-transparency section-pad">
+  <div className="transparency-content">
+    <span className="tamil">OUR COMMITMENT</span>
+
+    <p className="eyebrow">TRANSPARENCY & TRUST</p>
+
+    <h2>
+      Every contribution.
+      <br />
+      <span>Directly to the people who need it.</span>
+    </h2>
+
+    <p className="transparency-description">
+      At SAGOH, transparency matters. Contributions are made directly
+      by the contributor to the intended recipient. SAGOH does not
+      collect, receive, hold, or process these payments.
+    </p>
+
+    <div className="transparency-flow">
+      <div className="flow-step">
+        <span>01</span>
+        <h3>Contributor</h3>
+        <p>You choose to support someone.</p>
+      </div>
+
+      <div className="flow-arrow">→</div>
+
+      <div className="flow-step">
+        <span>02</span>
+        <h3>Direct Transaction</h3>
+        <p>The contribution goes directly to the intended recipient.</p>
+      </div>
+
+      <div className="flow-arrow">→</div>
+
+      <div className="flow-step">
+        <span>03</span>
+        <h3>Recipient</h3>
+        <p>The intended person receives the contribution directly.</p>
+      </div>
+    </div>
+
+    <p className="transparency-note">
+      No payment processing through SAGOH. No commission deducted by
+      SAGOH. Just a direct connection between the contributor and
+      the recipient.
+    </p>
+  </div>
+</section>
+
       </section>
     </>
   );
@@ -702,9 +754,38 @@ function Impact() {
 
 // GET INVOLVED PAGE
 
+// INTERACTIVE SPOTLIGHT CARD
+function SpotlightCard({ children, className = "" }) {
+  function handleMouseMove(event) {
+    const rect = event.currentTarget.getBoundingClientRect();
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    event.currentTarget.style.setProperty("--spot-x", `${x}px`);
+    event.currentTarget.style.setProperty("--spot-y", `${y}px`);
+  }
+
+  return (
+    <motion.div
+      className={`spotlight-card ${className}`}
+      onMouseMove={handleMouseMove}
+      initial={{ opacity: 0, y: 25 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      whileHover={{ y: -7 }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+
 // GET INVOLVED PAGE
 function GetInvolved() {
   const [formStatus, setFormStatus] = useState("idle");
+  const [activeFaq, setActiveFaq] = useState(null);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -735,6 +816,39 @@ function GetInvolved() {
     }
   }
 
+  const faqs = [
+    {
+      question: "What is SAGOH?",
+      answer:
+        "SAGOH is a purpose-led social impact initiative that brings people together to give, teach, support and connect. Our goal is to make meaningful contributions and opportunities easier to discover and access."
+    },
+    {
+      question: "Does SAGOH take a commission or personal share from contributions?",
+      answer:
+        "SAGOH does not take a personal share, commission or profit from contributions made through direct sender-to-receiver arrangements. Any applicable third-party payment processing charges, if present, should be disclosed separately."
+    },
+    {
+      question: "Where does my contribution go?",
+      answer:
+        "Where a direct transfer arrangement is facilitated, the contribution goes from the sender to the intended receiver. The sender should be able to understand who they are supporting and the purpose of their contribution before proceeding."
+    },
+    {
+      question: "Can I choose whom I want to support?",
+      answer:
+        "Our aim is to connect people with causes, individuals and opportunities that matter to them. The available choices depend on the initiatives and connections facilitated by SAGOH."
+    },
+    {
+      question: "Can I contribute without making a financial donation?",
+      answer:
+        "Absolutely. You can share knowledge, teach a skill, volunteer your time, offer professional support, connect people or collaborate with an initiative. Every meaningful contribution matters."
+    },
+    {
+      question: "How can I collaborate with SAGOH?",
+      answer:
+        "You can use the contact form on this page to tell us about your interests, ideas or organisation. Our team can then connect with you to explore meaningful opportunities."
+    }
+  ];
+
   return (
     <>
       <PageIntro
@@ -747,7 +861,14 @@ function GetInvolved() {
       {/* FOUR PILLARS */}
       <section className="involve-grid section-pad">
         {pillars.map((p, index) => (
-          <article key={p.title}>
+          <motion.article
+            key={p.title}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.1, duration: 0.6 }}
+            whileHover={{ y: -7 }}
+          >
             <div className="card-meta">
               <span>0{index + 1} / SAGOH</span>
               <span className="tamil">{p.tamil}</span>
@@ -758,23 +879,133 @@ function GetInvolved() {
             </div>
 
             <h2>{p.title}<i>.</i></h2>
-
             <h4>{p.line}</h4>
-
             <p>{p.body}</p>
 
             <a href="#contact" className="text-link">
               I'd like to {p.title.toLowerCase()}
               <ArrowRight size={16} />
             </a>
-          </article>
+          </motion.article>
         ))}
       </section>
+
+
+
+
+      {/* FAQ SECTION */}
+      <section className="faq-section section-pad">
+
+        <div className="faq-layout">
+
+          <motion.div
+            className="faq-intro"
+            initial={{ opacity: 0, x: -25 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <span className="eyebrow">A LITTLE MORE CLARITY</span>
+
+            <h2>
+              Good questions.
+              <br />
+              <em>Honest answers.</em>
+            </h2>
+
+            <p>
+              We believe trust begins with understanding.
+              Here are a few things you may want to know
+              about SAGOH and the way we work.
+            </p>
+
+            <a href="#contact" className="text-link">
+              Still have a question?
+              <ArrowRight size={16} />
+            </a>
+          </motion.div>
+
+
+          <div className="faq-list">
+
+            {faqs.map((faq, index) => {
+              const isOpen = activeFaq === index;
+
+              return (
+                <motion.div
+                  className={`faq-item ${isOpen ? "faq-active" : ""}`}
+                  key={faq.question}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.06 }}
+                >
+
+                  <button
+                    className="faq-question"
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-answer-${index}`}
+                    onClick={() =>
+                      setActiveFaq(isOpen ? null : index)
+                    }
+                  >
+                    <span className="faq-number">
+                      0{index + 1}
+                    </span>
+
+                    <span className="faq-question-text">
+                      {faq.question}
+                    </span>
+
+                    <motion.span
+                      className="faq-arrow"
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <ChevronDown size={19} />
+                    </motion.span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={`faq-answer-${index}`}
+                        className="faq-answer-wrap"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{
+                          duration: 0.35,
+                          ease: "easeInOut"
+                        }}
+                      >
+                        <p className="faq-answer">
+                          {faq.answer}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                </motion.div>
+              );
+            })}
+
+          </div>
+
+        </div>
+      </section>
+
 
       {/* CONTACT SECTION */}
       <section className="contact-section section-pad" id="contact">
 
-        <div className="contact-copy">
+        <motion.div
+          className="contact-copy"
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
           <span className="eyebrow">START A CONVERSATION</span>
 
           <h2>
@@ -789,19 +1020,26 @@ function GetInvolved() {
 
           <div className="contact-card-info">
             <span className="eyebrow">OUR BELIEF</span>
+
             <h3>
               A little good can make a lasting difference.
             </h3>
+
             <p>
               Whatever you have to offer, there is a place for you
               in the SAGOH journey.
             </p>
           </div>
-        </div>
+        </motion.div>
 
-        <form
+
+        <motion.form
           className="contact-card sagoh-form"
           onSubmit={handleSubmit}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
         >
           <span className="eyebrow">CONNECT WITH SAGOH</span>
 
@@ -891,7 +1129,8 @@ function GetInvolved() {
           <p className="small-note">
             Your information will only be used to respond to your enquiry.
           </p>
-        </form>
+        </motion.form>
+
       </section>
     </>
   );
@@ -925,3 +1164,55 @@ function AnimatedRoutes() {
     </AnimatePresence>
   );
 }
+
+<section className="transparency-section section-pad">
+  <div className="transparency-inner">
+    <span className="eyebrow">OUR PROMISE</span>
+
+    <h2>
+      Your Contribution.
+      <br />
+      <span>Their Future.</span>
+    </h2>
+
+    <p className="transparency-intro">
+      At SAGOH, we believe generosity should reach
+      the people it is meant to help.
+    </p>
+
+    <div className="transparency-message">
+      <h3>100% Transparency. Every Contribution Matters.</h3>
+      <p>
+        We do not take a personal share, commission,
+        or profit from contributions. Where direct
+        transfers are facilitated, support goes from
+        the sender to the intended receiver.
+      </p>
+      <p>
+        Our purpose is simple: connect people who want
+        to help with people who need support, with
+        honesty, dignity and transparency.
+      </p>
+    </div>
+
+    <div className="transparency-steps">
+      <article>
+        <span>01</span>
+        <h3>You Choose to Help</h3>
+        <p>Choose a person or cause you wish to support.</p>
+      </article>
+
+      <article>
+        <span>02</span>
+        <h3>Direct Contribution</h3>
+        <p>Your contribution is sent directly to the intended receiver.</p>
+      </article>
+
+      <article>
+        <span>03</span>
+        <h3>Real Impact</h3>
+        <p>Your kindness helps create meaningful change.</p>
+      </article>
+    </div>
+  </div>
+</section>
